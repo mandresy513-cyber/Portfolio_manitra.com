@@ -25,12 +25,40 @@ const spy=new IntersectionObserver(entries=>{
 },{rootMargin:'-40% 0px -50% 0px'});
 sections.forEach(s=>spy.observe(s));
 
-document.getElementById('contactForm').addEventListener('submit',e=>{
- e.preventDefault();
- const data=new FormData(e.currentTarget);
- const subject=encodeURIComponent('Projet — contact depuis le portfolio');
- const body=encodeURIComponent(`Bonjour MANITRA,%0A%0ANom : ${data.get('name')}%0AEmail : ${data.get('email')}%0A%0AProjet :%0A${data.get('message')}%0A%0ACordialement.`);
- window.location.href=`mailto:mandresy513@gmail.com?subject=${subject}&body=${body}`;
+const contactForm=document.getElementById('contactForm');
+const formStatus=document.getElementById('formStatus');
+const setFormStatus=(text,ok)=>{
+  if(!formStatus)return;
+  formStatus.textContent=text;
+  formStatus.classList.toggle('ok',!!ok);
+  formStatus.classList.toggle('err',!ok);
+};
+contactForm.addEventListener('submit',async e=>{
+  e.preventDefault();
+  const form=e.currentTarget;
+  const btn=form.querySelector('button[type=submit]');
+  const data=new FormData(form);
+  const name=data.get('name'),email=data.get('email'),message=data.get('message');
+  const composed=`Bonjour MANITRA,\n\nNom : ${name}\nEmail : ${email}\n\nProjet :\n${message}\n\nCordialement.`;
+  btn.disabled=true;
+  setFormStatus('Envoi en cours...');
+  try{
+    const res=await fetch('https://formsubmit.co/ajax/mandresy513@gmail.com',{
+      method:'POST',
+      headers:{'Content-Type':'application/json','Accept':'application/json'},
+      body:JSON.stringify({name,email,message,_subject:'Projet — contact depuis le portfolio',_captcha:'false'})
+    });
+    if(!res.ok)throw new Error('send failed');
+    setFormStatus('Message envoyé ✓ Je vous réponds au plus vite.',true);
+    form.reset();
+  }catch(_){
+    const text=encodeURIComponent(composed);
+    window.open(`https://wa.me/261385022255?text=${text}`,'_blank','noopener');
+    setFormStatus('Envoi par email indisponible : votre message a été préparé dans WhatsApp ✓',true);
+    form.reset();
+  }finally{
+    btn.disabled=false;
+  }
 });
 
 /* ==========================================

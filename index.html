@@ -82,9 +82,11 @@
 <section class="section" id="projects">
   <div class="section-title reveal"><span>03 / PROJETS</span><h2>Des réalisations qui montrent<br><em>ce que je sais construire.</em></h2></div>
   <div class="projects">
-    <article class="project big reveal"><div class="project-image"><img src="../assets/projects/boxiby.svg" alt="Aperçu boxiby"></div><div class="project-info"><span>01 · WEB APP / android / iphone</span><h3>BOXIBY</h3><p>Boxiby est une plateforme numérique multiservices qui facilite la livraison de colis, les achats pour compte et les déplacements à la demande. Elle connecte les clients à un réseau de partenaires et de livreurs afin de rendre les services du quotidien plus accessibles, pratiques et organisés.</p><div class="chips"><span>PHP</span><span>MySQL</span><span>JavaScript</span><span>CSS</span></span><span>AJAX</span><span>Kotlin</span><span>Leaflet</span><span>OpenStreetMap</span><span>AnalamangaMapView</span><span>WebView</span><span>GPS</span></div></div></article>
-    <article class="project reveal"><div class="project-image"><img src="../assets/projects/job-mdg.svg" alt="Aperçu JOB MDG"></div><div class="project-info"><span>01 · WEB APP</span><h3>JOB MDG</h3><p>Plateforme de recrutement international avec espaces candidat, entreprise, agence et administration.</p><div class="chips"><span>PHP</span><span>MySQL</span><span>JavaScript</span><span>AJAX</span></div></div></article>
-    <article class="project reveal"><div class="project-image"><img src="../assets/projects/suricata-elk.svg" alt="Aperçu Suricata ELK"></div><div class="project-info"><span>02 · CYBERSECURITY</span><h3>SURICATA + ELK</h3><p>Détection d'intrusions, centralisation des événements et visualisation.</p><div class="chips"><span>Suricata</span><span>Elastic</span><span>Kibana</span></div></div></article>
+    <article class="project big reveal"><div class="project-image"><img src="assets/projects/boxiby.svg" alt="Aperçu boxiby"></div><div class="project-info"><span>01 · WEB APP / android / iphone</span><h3>BOXIBY</h3><p>Boxiby est une plateforme numérique multiservices qui facilite la livraison de colis, les achats pour compte et les déplacements à la demande. Elle connecte les clients à un réseau de partenaires et de livreurs afin de rendre les services du quotidien plus accessibles, pratiques et organisés.</p><div class="chips"><span>PHP</span><span>MySQL</span><span>JavaScript</span><span>CSS</span><span>AJAX</span><span>Kotlin</span><span>Leaflet</span><span>OpenStreetMap</span><span>AnalamangaMapView</span><span>WebView</span><span>GPS</span></div></div></article>
+    <article class="project reveal"><div class="project-image"><img src="assets/projects/job-mdg.svg" alt="Aperçu JOB MDG"></div><div class="project-info"><span>01 · WEB APP</span><h3>JOB MDG</h3><p>Plateforme de recrutement international avec espaces candidat, entreprise, agence et administration.</p><div class="chips"><span>PHP</span><span>MySQL</span><span>JavaScript</span><span>AJAX</span></div></div></article>
+    <article class="project reveal"><div class="project-image"><img src="assets/projects/suricata-elk.svg" alt="Aperçu Suricata ELK"></div><div class="project-info"><span>02 · CYBERSECURITY</span><h3>SURICATA + ELK</h3><p>Détection d'intrusions, centralisation des événements et visualisation.</p><div class="chips"><span>Suricata</span><span>Elastic</span><span>Kibana</span></div></div></article>
+    <article class="project reveal"><div class="project-image"><img src="assets/projects/aua.png" alt="Logo AUA — Abroad Universiti Agency"></div><div class="project-info"><span>03 · WEB APP</span><h3>AUA — ABROAD UNIVERSITI AGENCY</h3><p>Plateforme de gestion des dossiers étudiants pour une agence d'études à l'étranger : inscription des agents avec matricule automatique, validation des comptes par l'administrateur et suivi complet des dossiers étudiants.</p><div class="chips"><span>PHP</span><span>MySQL</span><span>JavaScript</span><span>AJAX</span></div></div></article>
+    <article class="project reveal"><div class="project-image"><img src="assets/projects/awa.png" alt="Logo AWA — Abroad Work Agency"></div><div class="project-info"><span>04 · WEB APP</span><h3>AWA — ABROAD WORK AGENCY</h3><p>Espace de gestion des candidats et du personnel : comptes agents avec matricule, validation des inscriptions par l'administrateur, création de dossiers et suivi des candidatures depuis un tableau de bord dédié.</p><div class="chips"><span>PHP</span><span>MySQL</span><span>JavaScript</span><span>AJAX</span></div></div></article>
   </div>
 </section>
 
@@ -107,8 +109,9 @@
       <label>Nom<input required name="name" placeholder="Votre nom"></label>
       <label>Email<input required type="email" name="email" placeholder="vous@email.com"></label>
       <label>Projet<textarea required name="message" rows="5" placeholder="Parlez-moi de votre projet..."></textarea></label>
-      <button class="btn" type="submit">Préparer l'email →</button>
-      <small>Le formulaire ouvre votre application email. Aucun serveur n'est nécessaire.</small>
+      <button class="btn" type="submit">Envoyer le message →</button>
+      <p class="form-status" id="formStatus" role="status"></p>
+      <small>Votre message arrive directement chez MANITRA (email + WhatsApp). Aucun serveur de votre côté.</small>
     </form>
   </div>
 </section>
